@@ -20,10 +20,26 @@ export async function login(req, res, next) {   //контроллер вход�
     }
 }
 
-export async function logout(req, res, next) {  //контроллер выхода
+export async function logout(req, res, next) {   //контроллер выхода
     try {
-        await authService.logout(req.headers.authorization.split(' ')[1])
+        const token = req.headers.authorization.split(' ')[1]
+        if (!token) {
+            return res.status(400).json({ message: 'Token не предоставлен' })
+        }
+
+        await authService.logout(token)
         res.status(200).json({ message: 'Выход выполнен' })
+
+    } catch (error) {
+        next(error)
+    }
+}
+
+
+export async function getMe(req, res, next) {
+    try {
+        const user = await authService.getMe(req.user.sub)
+        res.status(200).json({ user })
     } catch (error) {
         next(error)
     }

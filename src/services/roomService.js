@@ -13,6 +13,15 @@ export async function getRooms() {  //получение всех комнат
     })
 }
 
+export async function getMyRooms(supabaseId) {  //получение ID комнат, в которых состоит пользователь
+    const user = await getUserBySupabaseId(supabaseId)
+    const members = await prisma.roomMember.findMany({
+        where: { userId: user.id },
+        select: { roomId: true },
+    })
+    return members.map(m => m.roomId)   //возвращаем массив ID комнат
+}
+
 export async function getRoomById(id) {  //получение комнаты по ID
     const room = await prisma.room.findUnique({ where: { id } })
     if (!room) throw new AppError('Комната не найдена', 404)

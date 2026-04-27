@@ -5,6 +5,9 @@ import pg from "pg";
 const adapter = new PrismaPg(   //создание адаптера
     new pg.Pool({
         connectionString: process.env.DATABASE_URL,
+        max: 5,
+        idleTimeoutMillis: 30000,
+        connectionTimeoutMillis: 5000,
     }),
 );
 

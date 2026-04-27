@@ -8,5 +8,6 @@ const router = Router()
 router.post('/register', validate(registerSchema), authController.register)  //маршрут регистрации
 router.post('/login', validate(loginSchema), authController.login)  //маршрут входа
 router.post('/logout', authenticate, authController.logout)  //маршрут выхода
+router.get('/me', authenticate, authController.getMe);
 
 export default router  //экспорт роутера

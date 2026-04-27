@@ -9,6 +9,15 @@ export async function getRooms(req, res, next) {  //получение спис�
     }
 }
 
+export async function getMyRooms(req, res, next) {  //получение ID комнат, в которых состоит текущий пользователь
+    try {
+        const roomIds = await roomService.getMyRooms(req.user.sub)
+        res.status(200).json({ roomIds })
+    } catch (error) {
+        next(error)
+    }
+}
+
 export async function getRoomById(req, res, next) {  //получение комнаты по ID
     try {
         const room = await roomService.getRoomById(req.params.id)

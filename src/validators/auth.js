@@ -5,6 +5,7 @@ export function validate(schema) {   //функция-обёртка для ва
     return (req, res, next) => {
         const result = schema.safeParse(req.body);
         if (!result.success) {
+            const errorMessage = result.error?.errors?.[0]?.message || "Invalid request data";
             return next(new AppError(result.error.errors[0].message, 400));  //ошибка валидации
         }
         req.body = result.data;  //сохранение валидных данных

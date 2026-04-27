@@ -16,9 +16,17 @@ const limiter = rateLimit({  //ограничитель запросов
     max: 100,
 })
 
-app.use(helmet())
+app.use(helmet({
+    contentSecurityPolicy: {
+        directives: {
+            scriptSrc: ["'self'", 'https://cdn.tailwindcss.com', 'http://localhost:3000'],
+            imgSrc: ["'self'", 'data:'],
+        },
+    },
+}))
 app.use(cors(config.cors))
 app.use(express.json())   //парсинг JSON
+app.use(express.static('public'))
 app.use('/api/auth', limiter, authRouter)  //маршруты авторизации
 app.use('/api/rooms', roomsRouter)  //маршруты комнат
 app.use('/api/rooms', messagesRouter)   //маршруты сообщений
